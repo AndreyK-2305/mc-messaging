@@ -1,15 +1,13 @@
 server:
-  port: 8081
+  port: 8086
 
 spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/powerup
-    username: root
-    password: 1234
+  application:
+    name: ms-messaging
 
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-appDescription: "Pragma Powerup"
-appVersion: "1.0.0"
+app:
+  description: "Pragma Powerup - Messaging Microservice"
+  version: "1.0.0"
+
+internal:
+  messaging-service-token: ${INTERNAL_MESSAGING_SERVICE_TOKEN:}
