@@ -1,7 +1,9 @@
 package com.pragma.messaging.domain.exception;
 
+import lombok.Getter;
 public class SmsDeliveryException extends DomainException {
 
+    @Getter
     private final boolean retryable;
 
     public SmsDeliveryException(String message, boolean retryable) {
@@ -9,7 +11,4 @@ public class SmsDeliveryException extends DomainException {
         this.retryable = retryable;
     }
 
-    public boolean isRetryable() {
-        return retryable;
-    }
 }

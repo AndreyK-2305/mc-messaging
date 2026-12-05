@@ -1,5 +1,7 @@
 package com.pragma.messaging.domain.model;
 
+import com.pragma.messaging.domain.constants.MessageConstants;
+import com.pragma.messaging.domain.constants.MessageErrors;
 import com.pragma.messaging.domain.exception.InvalidMessageException;
 
 import java.util.UUID;
@@ -15,25 +17,25 @@ public record OrderReadyMessage(
 
         if (notificationId == null) {
             throw new InvalidMessageException(
-                    "Notification ID is required"
+                    MessageErrors.NOTIFICATION_ID_REQUIRED
             );
         }
 
         if (orderId == null || orderId <= 0) {
             throw new InvalidMessageException(
-                    "Order ID must be positive"
+                    MessageErrors.ORDER_ID_POSITIVE
             );
         }
 
         if (phoneNumber == null || phoneNumber.isBlank()) {
             throw new InvalidMessageException(
-                    "Phone number is required"
+                    MessageErrors.PHONE_NUMBER_REQUIRED
             );
         }
 
-        if (pin == null || !pin.matches("\\d{6}")) {
+        if (pin == null || !pin.matches(MessageConstants.PIN_PATTERN)) {
             throw new InvalidMessageException(
-                    "PIN must contain six digits"
+                    MessageErrors.INVALID_PIN
             );
         }
     }
