@@ -1,5 +1,7 @@
 package com.pragma.messaging.application.dto.request;
 
+import com.pragma.messaging.application.constants.ValidationConstants;
+import com.pragma.messaging.domain.constants.MessageConstants;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -18,11 +20,11 @@ public record OrderReadyMessageRequestDto(
         Long orderId,
 
         @NotBlank
-        @Size(max = 32)
+        @Size(max = ValidationConstants.MAX_PHONE_LENGTH)
         String phoneNumber,
 
         @NotBlank
-        @Pattern(regexp = "[0-9]{6}")
+        @Pattern(regexp = MessageConstants.PIN_PATTERN)
         String pin
 
 ) {
