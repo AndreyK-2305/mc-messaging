@@ -1,5 +1,6 @@
 package com.pragma.messaging.infrastructure.out.formatter;
 
+import com.pragma.messaging.domain.constants.MessageErrors;
 import com.pragma.messaging.domain.exception.InvalidMessageException;
 import com.pragma.messaging.domain.spi.IPhoneNumberFormatterPort;
 
@@ -16,7 +17,7 @@ public class PhoneNumberFormatter implements IPhoneNumberFormatterPort {
 
         if (phoneNumber == null || phoneNumber.isBlank()) {
             throw new InvalidMessageException(
-                    "Phone number is required"
+                    MessageErrors.PHONE_NUMBER_REQUIRED
             );
         }
 
@@ -35,7 +36,7 @@ public class PhoneNumberFormatter implements IPhoneNumberFormatterPort {
         }
 
         throw new InvalidMessageException(
-                "Invalid phone number format"
+                MessageErrors.INVALID_PHONE_NUMBER
         );
     }
 }

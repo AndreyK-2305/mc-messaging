@@ -1,5 +1,6 @@
 package com.pragma.messaging.infrastructure.configuration;
 
+import com.pragma.messaging.infrastructure.constants.InfrastructureProperties;
 import com.pragma.messaging.domain.api.IMessageServicePort;
 import com.pragma.messaging.domain.spi.IPhoneNumberFormatterPort;
 import com.pragma.messaging.domain.spi.ISmsSenderPort;
@@ -24,7 +25,7 @@ public class BeanConfiguration {
     @Bean
     public ISmsSenderPort smsSenderPort(
             TwilioRestClient client,
-            @Value("${twilio.from-number}") String fromNumber
+            @Value(InfrastructureProperties.TWILIO_FROM_NUMBER) String fromNumber
     ) {
 
         if (!fromNumber.matches("\\+[1-9][0-9]{7,14}")) {

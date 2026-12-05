@@ -1,5 +1,7 @@
 package com.pragma.messaging.infrastructure.configuration;
 
+import com.pragma.messaging.infrastructure.constants.HttpConstants;
+import com.pragma.messaging.infrastructure.constants.InfrastructureProperties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,7 +21,7 @@ public class SecurityConfiguration {
 
     @Bean
     public InternalMessagingAuthorization internalMessagingAuthorization(
-            @Value("${internal.messaging-service-token}")
+            @Value(InfrastructureProperties.MESSAGING_SERVICE_TOKEN)
             String serviceToken
     ) {
 
@@ -68,7 +70,7 @@ public class SecurityConfiguration {
 
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/internal/messages/order-ready"
+                                HttpConstants.ORDER_READY_ENDPOINT
                         ).access((authentication, context) ->
                                 new AuthorizationDecision(
                                         authorization.isAuthorized(

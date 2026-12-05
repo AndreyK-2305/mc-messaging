@@ -1,5 +1,7 @@
 package com.pragma.messaging.infrastructure.documentation;
 
+import com.pragma.messaging.infrastructure.constants.HttpConstants;
+import com.pragma.messaging.infrastructure.constants.InfrastructureProperties;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 
@@ -11,17 +13,17 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
 @Configuration
 @SecurityScheme(
-        name = "internalMessagingToken",
+        name = HttpConstants.TOKEN_SCHEME,
         type = SecuritySchemeType.APIKEY,
         in = io.swagger.v3.oas.annotations.enums.SecuritySchemeIn.HEADER,
-        paramName = "X-Service-Token"
+        paramName = HttpConstants.SERVICE_TOKEN_HEADER
 )
 public class OpenApiConfiguration {
 
     @Bean
     public OpenAPI customOpenApi(
-            @Value("${app.description}") String description,
-            @Value("${app.version}") String version
+            @Value(InfrastructureProperties.APP_DESCRIPTION) String description,
+            @Value(InfrastructureProperties.APP_VERSION) String version
     ) {
         return new OpenAPI()
                 .info(new Info()

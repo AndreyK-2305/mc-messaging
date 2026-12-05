@@ -1,5 +1,6 @@
 package com.pragma.messaging.infrastructure.configuration;
 
+import com.pragma.messaging.infrastructure.constants.InfrastructureProperties;
 import com.twilio.http.NetworkHttpClient;
 import com.twilio.http.TwilioRestClient;
 
@@ -32,8 +33,8 @@ public class TwilioConfiguration {
 
     @Bean
     public TwilioRestClient twilioRestClient(
-            @Value("${twilio.account-sid}") String accountSid,
-            @Value("${twilio.auth-token}") String authToken,
+            @Value(InfrastructureProperties.TWILIO_ACCOUNT_SID) String accountSid,
+            @Value(InfrastructureProperties.TWILIO_AUTH_TOKEN) String authToken,
             PoolingHttpClientConnectionManager connectionManager
     ) {
 

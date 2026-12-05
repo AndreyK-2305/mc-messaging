@@ -1,5 +1,6 @@
 package com.pragma.messaging.infrastructure.configuration;
 
+import com.pragma.messaging.infrastructure.constants.HttpConstants;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.nio.charset.StandardCharsets;
@@ -8,8 +9,6 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Collections;
 
 public class InternalMessagingAuthorization {
-
-    private static final String HEADER = "X-Service-Token";
 
     private final byte[] expectedTokenHash;
 
@@ -27,7 +26,7 @@ public class InternalMessagingAuthorization {
     public boolean isAuthorized(HttpServletRequest request) {
 
         var values = Collections.list(
-                request.getHeaders(HEADER)
+                request.getHeaders(HttpConstants.SERVICE_TOKEN_HEADER)
         );
 
         if (values.size() != 1) {

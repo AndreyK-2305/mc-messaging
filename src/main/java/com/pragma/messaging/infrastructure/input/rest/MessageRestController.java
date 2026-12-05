@@ -1,5 +1,6 @@
 package com.pragma.messaging.infrastructure.input.rest;
 
+import com.pragma.messaging.infrastructure.constants.HttpConstants;
 import com.pragma.messaging.application.dto.request.OrderReadyMessageRequestDto;
 import com.pragma.messaging.application.dto.response.OrderReadyMessageResponseDto;
 import com.pragma.messaging.application.handler.IMessageHandler;
@@ -17,14 +18,14 @@ import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
-@RequestMapping("/internal/messages")
+@RequestMapping(HttpConstants.MESSAGES_PATH)
 @RequiredArgsConstructor
-@Tag(name = "Internal Messaging") @SecurityRequirement(name = "internalMessagingToken")
+@Tag(name = "Internal Messaging") @SecurityRequirement(name = HttpConstants.TOKEN_SCHEME)
 public class MessageRestController {
 
     private final IMessageHandler messageHandler;
 
-    @PostMapping("/order-ready")
+    @PostMapping(HttpConstants.ORDER_READY_PATH)
     @Operation(
             summary = "Send an order-ready SMS",
             description = """
